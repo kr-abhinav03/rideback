@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RideBack — Carpooling for everyday India</title><meta name="description" content="RideBack connects drivers with empty seats to passengers travelling the same route. Verified mobile numbers, vehicle details upfront, seat-by-seat booking.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="wrap headRow"><div class="logo" onclick="showPage('home')"><span class="logoMark">R</span> RideBack</div>
+<div class="headRight"><button id="pushBtn" class="btn ghost" onclick="enablePush()" title="Notifications">🔔</button><button id="themeBtn" class="btn ghost" onclick="toggleTheme()" title="Theme">🌙</button><select id="langSel" onchange="setLang(this.value)" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="hinglish">Hinglish</option></select><nav id="nav"></nav></div></div></header>
+
+<div id="page-home" class="page">
+<section class="hero"><div class="wrap"><p class="eyebrow" data-i18n="heroTag"></p><h1 data-i18n="heroTitle"></h1><p class="sub" data-i18n="heroSub"></p>
+<form id="searchForm" class="searchCard"><label><span data-i18n="from"></span><input id="sFrom" list="cities" data-i18n-ph="from"></label><label><span data-i18n="to"></span><input id="sTo" list="cities" data-i18n-ph="to"></label><label><span data-i18n="date"></span><input id="sDate" type="date"></label><button data-i18n="find"></button></form><label class="filterRow"><input type="checkbox" id="sVerifiedOnly" style="width:auto" onchange="loadRides()"> <span data-i18n="verifiedOnly"></span></label>
+<datalist id="cities"><option>Greater Noida</option><option>Noida</option><option>Delhi</option><option>Ghaziabad</option><option>Gurgaon</option><option>Faridabad</option><option>Agra</option><option>Mathura</option><option>Aligarh</option><option>Meerut</option><option>Jaipur</option><option>Lucknow</option></datalist></div></section>
+<main class="wrap">
+<section class="how"><div><span class="step">1</span><h3 data-i18n="how1t"></h3><p data-i18n="how1"></p></div><div><span class="step">2</span><h3 data-i18n="how2t"></h3><p data-i18n="how2"></p></div><div><span class="step">3</span><h3 data-i18n="how3t"></h3><p data-i18n="how3"></p></div></section>
+<section class="card"><div class="row"><h2 data-i18n="mapTitle"></h2><span class="muted" data-i18n="mapSub"></span></div><div id="map"></div></section>
+<section><div class="row"><h2 data-i18n="available"></h2><button class="btn ghost" onclick="loadRides()" data-i18n="refresh"></button></div><div id="rides" class="grid"></div></section>
+<section class="card"><h3 data-i18n="safetyT"></h3><p class="muted" data-i18n="safety"></p></section>
+<section class="card"><h3>Cancellation policy</h3><p class="muted" data-i18n="cancelPolicy"></p><p class="muted" data-i18n="cashNote"></p></section>
+<section class="card"><h3 data-i18n="faqT"></h3><details><summary data-i18n="faq1q"></summary><p class="muted" data-i18n="faq1"></p></details><details><summary data-i18n="faq2q"></summary><p class="muted" data-i18n="faq2"></p></details><details><summary data-i18n="faq3q"></summary><p class="muted" data-i18n="faq3"></p></details></section>
+</main></div>
+
+<div id="page-auth" class="page hidden"><div class="wrap authWrap">
+<div class="authIntro"><p class="eyebrow">RideBack</p><h1 data-i18n="welcome"></h1><p class="muted" data-i18n="heroSub"></p><ul class="ticks"><li data-i18n="how2"></li><li data-i18n="how3"></li></ul></div>
+<div class="card authCard"><div class="tabs"><button id="tabReg" class="tab on" onclick="setAuth(true)" data-i18n="createAccount"></button><button id="tabLogin" class="tab" onclick="setAuth(false)" data-i18n="login"></button></div>
+<h2 id="authTitle"></h2><p class="muted" id="authSub"></p>
+<form id="authForm"><div id="regFields"><label><span data-i18n="fullName"></span><input name="name" id="aName" data-i18n-ph="namePh" autocomplete="name"></label>
+<label><span data-i18n="mobile"></span><input name="phone" id="aPhone" data-i18n-ph="mobilePh" inputmode="numeric" maxlength="10" autocomplete="tel"></label>
+<label><span data-i18n="who"></span><div class="roleRow"><button type="button" class="roleBtn on" id="roleP" onclick="pickRole('passenger')"><b data-i18n="passenger"></b><small data-i18n="passengerD"></small></button><button type="button" class="roleBtn" id="roleD" onclick="pickRole('driver')"><b data-i18n="driver"></b><small data-i18n="driverD"></small></button></div></label></div>
+<label><span data-i18n="email"></span><input name="email" type="email" placeholder="name@example.com" autocomplete="email" required></label>
+<label><span data-i18n="password"></span><input name="password" id="aPass" type="password" data-i18n-ph="pwPh" autocomplete="current-password" required></label><div id="pwBar"><div id="pwFill"></div></div>
+<label class="check" id="termsRow"><input type="checkbox" id="aTerms"><span data-i18n="terms"></span></label>
+<p class="err" id="authErr"></p><button class="btn primary wide big" id="authBtn"></button></form>
+<div id="regOtpBox" class="hidden" style="margin-top:14px;border-top:1px solid var(--line);padding-top:14px"><p class="muted" id="regOtpMsg"></p><label><span data-i18n="otpEnter"></span><input id="regOtp" maxlength="6" inputmode="numeric" placeholder="••••••"></label><button class="btn primary wide big" onclick="verifyReg()" data-i18n="verifyRegister"></button><p class="err" id="regOtpErr"></p></div><p class="muted center" id="authSwitch"></p>
+<div class="authLinks"><a href="#" onclick="goOtp();return false">📱 <span data-i18n="otpLogin"></span></a><a href="#" onclick="goForgot();return false"><span data-i18n="forgot"></span></a></div>
+</div></div></div>
+
+
+<div id="page-otp" class="page hidden"><div class="wrap authWrap"><div class="card authCard solo"><h2 data-i18n="otpLogin"></h2><p class="muted">Enter your registered mobile number — we will send a 6-digit OTP.</p>
+<label><span data-i18n="mobile"></span><input id="otpPhone" maxlength="10" inputmode="numeric" placeholder="9876543210"></label>
+<button class="btn ghost wide" onclick="requestOtp('login')" data-i18n="otpSend"></button>
+<label><span data-i18n="otpEnter"></span><input id="otpCode" maxlength="6" inputmode="numeric" placeholder="••••••"></label>
+<button class="btn primary wide big" onclick="verifyOtp()" data-i18n="otpVerify"></button><p class="err" id="otpErr"></p><p class="muted" id="otpMsg"></p>
+<p class="center"><a href="#" onclick="openAuth(false);return false">← <span data-i18n="login"></span></a></p></div></div></div>
+
+<div id="page-forgot" class="page hidden"><div class="wrap authWrap"><div class="card authCard solo"><h2 data-i18n="forgot"></h2><p class="muted" data-i18n="forgotReset"></p>
+<label><span data-i18n="mobile"></span><input id="fgPhone" maxlength="10" inputmode="numeric" placeholder="9876543210"></label>
+<button class="btn ghost wide" onclick="requestOtp('forgot')" data-i18n="otpSend"></button>
+<label><span data-i18n="otpEnter"></span><input id="fgCode" maxlength="6" inputmode="numeric"></label>
+<label><span data-i18n="newPassword"></span><input id="fgPass" type="password"></label>
+<button class="btn primary wide big" onclick="resetPassword()" data-i18n="resetPw"></button><p class="err" id="fgErr"></p><p class="muted" id="fgMsg"></p>
+<p class="center"><a href="#" onclick="openAuth(false);return false">← <span data-i18n="login"></span></a></p></div></div></div>
+<div id="page-driver" class="page hidden"><main class="wrap"><h2 data-i18n="driverDash"></h2><p class="muted" data-i18n="dashHello"></p><div id="driverStats" class="statsRow"></div>
+<div class="card"><h3 data-i18n="publishT"></h3><form id="offerForm" class="form">
+<label><span data-i18n="from"></span><input name="from" list="cities" required></label><label><span data-i18n="to"></span><input name="to" list="cities" required></label>
+<label><span data-i18n="date"></span><input name="date" type="date" required></label><label><span data-i18n="time"></span><input name="time" type="time" required></label>
+<label><span data-i18n="seats"></span><input name="seatsTotal" type="number" min="1" max="8" required></label><label><span data-i18n="price"></span><input name="price" type="number" min="10" required></label>
+<label><span data-i18n="vtype"></span><select name="vtype"><option>SUV</option><option>Sedan</option><option>Hatchback</option><option>MUV</option><option>Mini</option></select></label>
+<label><span data-i18n="vname"></span><input name="vname" data-i18n-ph="vnamePh" required></label>
+<label><span data-i18n="vnumber"></span><input name="vnumber" data-i18n-ph="vnumberPh" required></label>
+<label><span data-i18n="note"></span><input name="note" data-i18n-ph="notePh"></label>
+<label class="file wide"><span data-i18n="vphoto"></span><input type="file" accept="image/*" id="vphoto"><img id="photoPrev" class="prev hidden"></label>
+<p class="err wide" id="offerErr"></p><button class="btn primary wide big" data-i18n="publish"></button></form></div>
+<h3 class="mt" data-i18n="myRides"></h3><div id="driverRides" class="grid"></div></main></div>
+
+<div id="page-bookings" class="page hidden"><main class="wrap"><h2 data-i18n="myBookings"></h2><div id="bookings" class="grid"></div></main></div>
+
+<div id="page-success" class="page hidden"><main class="wrap"><div class="card success"><div class="checkIcon">✓</div><h2 data-i18n="successT"></h2><div id="successInfo"></div><button class="btn primary" onclick="showPage('bookings');loadMine()" data-i18n="viewBookings"></button> <button class="btn ghost" onclick="showPage('home')" data-i18n="home"></button></div></main></div>
+
+
+<div id="page-verify" class="page hidden"><main class="wrap"><h2 data-i18n="verifyT"></h2><p class="muted" data-i18n="verifySub"></p>
+<div class="card"><div class="row"><b data-i18n="verify"></b><span id="verifyStatus" class="badge"></span></div><p class="muted" data-i18n="docsNote"></p>
+<form id="verifyForm"><label><span data-i18n="aadhaarLast4"></span><input id="vAadhaar4" maxlength="4" inputmode="numeric" placeholder="1234"></label>
+<label><span data-i18n="uploadAadhaar"></span><input type="file" accept="image/*" id="vAadhaarImg"></label>
+<div id="driverDocs"><label><span data-i18n="dlNumber"></span><input id="vDlNumber" placeholder="DL04 20110012345"></label>
+<label><span data-i18n="uploadDL"></span><input type="file" accept="image/*" id="vDlImg"></label>
+<label><span data-i18n="uploadSelfie"></span><input type="file" accept="image/*" id="vSelfieImg"></label></div>
+<p class="err" id="verifyErr"></p><button class="btn primary big wide" data-i18n="submitDocs"></button></form></div>
+<div class="card"><h3 data-i18n="emergency"></h3><form id="emForm" class="form"><label><span data-i18n="emName"></span><input id="emName"></label><label><span data-i18n="emPhone"></span><input id="emPhone" maxlength="10" inputmode="numeric"></label><button class="btn primary wide" data-i18n="save"></button></form><p class="muted" id="emSaved"></p></div>
+<div class="card"><h3 data-i18n="reviewsReceived"></h3><div id="myRating"></div><div id="myReviews"></div></div></main></div>
+
+<div id="page-admin" class="page hidden"><main class="wrap"><h2 data-i18n="adminDash"></h2><h3 data-i18n="reviewQueue"></h3><div id="adminQueue" class="grid"></div><h3 class="mt" data-i18n="reports"></h3><div id="adminReports" class="grid"></div><h3 class="mt" data-i18n="sosAlerts"></h3><div id="adminSos" class="grid"></div></main></div>
+
+<div id="seatModal" class="modal hidden"><div class="modalCard"><div class="row"><h3 id="seatTitle"></h3><button class="btn ghost sm" onclick="closeSeats()">✕</button></div><div id="seatRideInfo"></div>
+<div class="carMap"><div class="steering" data-i18n="driverSeat"></div><div id="seatGrid"></div></div><p class="muted" data-i18n="legend"></p>
+<div class="row"><b id="seatTotal"></b><button class="btn primary" id="bookBtn" onclick="confirmBooking()" data-i18n="confirmBooking"></button></div></div></div>
+
+<div id="trackModal" class="modal hidden"><div class="modalCard" style="width:min(640px,100%)"><div class="row"><h3 id="trackTitle"></h3><button class="btn ghost sm" onclick="closeTrack()">✕</button></div><div id="trackMap" style="height:340px;border-radius:12px"></div><p class="muted" id="trackInfo"></p><button class="btn" style="background:#b3261e;color:#fff;width:100%" onclick="sendSos()" data-i18n="sosBtn"></button></div></div>
+<div id="reportModal" class="modal hidden"><div class="modalCard"><div class="row"><h3 data-i18n="report"></h3><button class="btn ghost sm" onclick="closeReport()">✕</button></div>
+<label><span data-i18n="reportReason"></span><select id="repReason"><option>No-show / did not come</option><option>Rude or unsafe behaviour</option><option>Wrong vehicle or number plate</option><option>Asked for extra money</option><option>Fake ride / fake booking</option><option>Other</option></select></label>
+<label>Details<textarea id="repDetails" style="width:100%;padding:10px;border-radius:10px;border:1px solid #c9d6cd;min-height:70px"></textarea></label>
+<button class="btn primary wide" onclick="submitReport()" data-i18n="reportSubmit"></button></div></div>
+<div id="chatBox" class="chat hidden"><div class="chatHead"><b id="chatTitle"></b><button class="btn ghost sm" onclick="closeChat()">✕</button></div><div id="chatMsgs"></div><form id="chatForm"><input id="chatInput" placeholder="Message…"><button class="btn primary sm">Send</button></form></div>
+<div id="toast"></div>
+<footer><div class="wrap foot"><div><b>RideBack</b><p class="muted" data-i18n="footer"></p></div><div class="muted"><span data-i18n="support"></span><br><span data-i18n="rights"></span></div></div></footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="/socket.io/socket.io.js"></script><script src="i18n.js"></script><script src="app.js"></script></body></html>
