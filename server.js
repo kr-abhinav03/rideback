@@ -32,7 +32,7 @@ chatHandler(io);
 
 dbLayer.init().catch(e=>console.error('DB init fail:',e.message)).finally(()=>{
   server.listen(PORT, () => {
-    console.log(`🚗  RideBack v11 running on http://localhost:${PORT}`);
+    console.log(`🚗  RideBack v12 running on http://localhost:${PORT}`);
     startCleanupJobs();
   });
 });

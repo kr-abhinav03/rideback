@@ -1,4 +1,4 @@
-# RideBack v11 — Carpooling for everyday India
+# RideBack v12 — Carpooling for everyday India
 
 Trilingual (English / हिन्दी / Hinglish) · Light + Dark theme · Verified IDs with blue tick · Two-way reviews · Mobile OTP · Live trip tracking + SOS · Push notifications · Report/Block · 30-minute cancellation policy.
 
