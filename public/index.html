@@ -1,8 +1,8 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#0e5c3f">
 <title>RideBack — Carpooling for everyday India</title><meta name="description" content="RideBack connects drivers with empty seats to passengers travelling the same route. Verified mobile numbers, vehicle details upfront, seat-by-seat booking.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="style.css"></head>
 <body>
-<header><div class="wrap headRow"><div class="logo" onclick="showPage('home')"><span class="logoMark">R</span> RideBack</div>
+<header><div class="wrap headRow"><div class="logo" onclick="showPage('home')"><img class="logoImg" src="/logo.png" alt="RideBack"> RideBack</div>
 <div class="headRight"><button id="pushBtn" class="btn ghost" onclick="enablePush()" title="Notifications">🔔</button><button id="themeBtn" class="btn ghost" onclick="toggleTheme()" title="Theme">🌙</button><select id="langSel" onchange="setLang(this.value)" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="hinglish">Hinglish</option></select><nav id="nav"></nav></div></div></header>
 
 <div id="page-home" class="page">
