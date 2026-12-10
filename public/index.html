@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#0e5c3f">
-<title>RideBack — Carpooling for everyday India</title><meta name="description" content="RideBack connects drivers with empty seats to passengers travelling the same route. Verified mobile numbers, vehicle details upfront, seat-by-seat booking.">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="style.css?v=14"></head>
+<title>RideBack — Travel Together, Save Together</title><meta name="description" content="RideBack connects drivers with empty seats to passengers travelling the same route. Verified mobile numbers, vehicle details upfront, seat-by-seat booking.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="style.css?v=15"></head>
 <body>
-<header><div class="wrap headRow"><div class="logo" onclick="showPage('home')"><img class="logoImg" src="/logo.png?v=2" alt="RideBack"> RideBack</div>
+<header><div class="wrap headRow"><div class="logo" onclick="showPage('home')"><img class="logoImg" src="/logo.png?v=2" alt="RideBack"><span class="brandText">RideBack<small>Travel Together, Save Together</small></span></div>
 <div class="headRight"><button id="pushBtn" class="btn ghost" onclick="enablePush()" title="Notifications">🔔</button><button id="themeBtn" class="btn ghost" onclick="toggleTheme()" title="Theme">🌙</button><select id="langSel" onchange="setLang(this.value)" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="hinglish">Hinglish</option></select><nav id="nav"></nav></div></div></header>
 
 <div id="page-home" class="page">
@@ -90,5 +90,5 @@
 <button class="btn primary wide" onclick="submitReport()" data-i18n="reportSubmit"></button></div></div>
 <div id="chatBox" class="chat hidden"><div class="chatHead"><b id="chatTitle"></b><button class="btn ghost sm" onclick="closeChat()">✕</button></div><div id="chatMsgs"></div><form id="chatForm"><input id="chatInput" placeholder="Message…"><button class="btn primary sm">Send</button></form></div>
 <div id="toast"></div>
-<footer><div class="wrap foot"><div><b>RideBack</b><p class="muted" data-i18n="footer"></p></div><div class="muted"><span data-i18n="support"></span><br><span data-i18n="rights"></span></div></div></footer>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="/socket.io/socket.io.js"></script><script src="i18n.js"></script><script src="app.js"></script></body></html>
+<footer><div class="wrap foot"><div><b>RideBack</b><div class="footTag">Travel Together, Save Together</div><p class="muted" data-i18n="footer"></p></div><div class="muted"><span data-i18n="support"></span><br><span data-i18n="rights"></span></div></div></footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="/socket.io/socket.io.js"></script><script src="i18n.js?v=2"></script><script src="app.js"></script></body></html>
