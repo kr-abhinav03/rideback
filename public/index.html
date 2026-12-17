@@ -1,8 +1,8 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#0e5c3f">
-<title>RideBack — Travel Together, Save Together</title><meta name="description" content="RideBack connects drivers with empty seats to passengers travelling the same route. Verified mobile numbers, vehicle details upfront, seat-by-seat booking.">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="style.css?v=15"></head>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RideBack — Carpooling for everyday India</title><meta name="description" content="RideBack connects drivers with empty seats to passengers travelling the same route. Verified mobile numbers, vehicle details upfront, seat-by-seat booking.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="style.css"></head>
 <body>
-<header><div class="wrap headRow"><div class="logo" onclick="showPage('home')"><img class="logoImg" src="/logo.png?v=2" alt="RideBack"><span class="brandText">RideBack<small>Travel Together, Save Together</small></span></div>
+<header><div class="wrap headRow"><div class="logo" onclick="showPage('home')"><span class="logoMark">R</span> RideBack</div>
 <div class="headRight"><button id="pushBtn" class="btn ghost" onclick="enablePush()" title="Notifications">🔔</button><button id="themeBtn" class="btn ghost" onclick="toggleTheme()" title="Theme">🌙</button><select id="langSel" onchange="setLang(this.value)" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="hinglish">Hinglish</option></select><nav id="nav"></nav></div></div></header>
 
 <div id="page-home" class="page">
@@ -12,7 +12,8 @@
 <main class="wrap">
 <section class="how"><div><span class="step">1</span><h3 data-i18n="how1t"></h3><p data-i18n="how1"></p></div><div><span class="step">2</span><h3 data-i18n="how2t"></h3><p data-i18n="how2"></p></div><div><span class="step">3</span><h3 data-i18n="how3t"></h3><p data-i18n="how3"></p></div></section>
 <section class="card"><div class="row"><h2 data-i18n="mapTitle"></h2><span class="muted" data-i18n="mapSub"></span></div><div id="map"></div></section>
-<section><div class="row"><h2 data-i18n="available"></h2><button class="btn ghost" onclick="loadRides()" data-i18n="refresh"></button></div><div id="rides" class="grid"></div></section>
+<section><div class="row"><h2 data-i18n="available"></h2><button class="btn ghost" onclick="loadRides()" data-i18n="refresh"></button></div><div id="rides" class="grid"></div>
+<div class="card" style="margin-top:18px"><h3>Apna route nahi mila?</h3><p class="muted">Route bata do — launch wahi pehle hoga jahan demand sabse zyada hai.</p><form id="demandForm" class="form"><label><span>From</span><input id="dFrom" list="cities" required></label><label><span>To</span><input id="dTo" list="cities" required></label><label><span>Mobile (launch par batane ke liye)</span><input id="dPhone" maxlength="10" inputmode="numeric"></label><button class="btn primary">Route note karo</button></form><p class="muted" id="demandMsg"></p></div></section>
 <section class="card"><h3 data-i18n="safetyT"></h3><p class="muted" data-i18n="safety"></p></section>
 <section class="card"><h3>Cancellation policy</h3><p class="muted" data-i18n="cancelPolicy"></p><p class="muted" data-i18n="cashNote"></p></section>
 <section class="card"><h3 data-i18n="faqT"></h3><details><summary data-i18n="faq1q"></summary><p class="muted" data-i18n="faq1"></p></details><details><summary data-i18n="faq2q"></summary><p class="muted" data-i18n="faq2"></p></details><details><summary data-i18n="faq3q"></summary><p class="muted" data-i18n="faq3"></p></details></section>
@@ -24,7 +25,7 @@
 <h2 id="authTitle"></h2><p class="muted" id="authSub"></p>
 <form id="authForm"><div id="regFields"><label><span data-i18n="fullName"></span><input name="name" id="aName" data-i18n-ph="namePh" autocomplete="name"></label>
 <label><span data-i18n="mobile"></span><input name="phone" id="aPhone" data-i18n-ph="mobilePh" inputmode="numeric" maxlength="10" autocomplete="tel"></label>
-<label><span data-i18n="who"></span><div class="roleRow"><button type="button" class="roleBtn on" id="roleP" onclick="pickRole('passenger')"><b data-i18n="passenger"></b><small data-i18n="passengerD"></small></button><button type="button" class="roleBtn" id="roleD" onclick="pickRole('driver')"><b data-i18n="driver"></b><small data-i18n="driverD"></small></button></div></label></div>
+<label><span>Gender (women-only rides ke liye)</span><select name="gender" id="aGender"><option value="">Select karo</option><option value="female">Female</option><option value="male">Male</option><option value="other">Other</option></select></label><label><span data-i18n="who"></span><div class="roleRow"><button type="button" class="roleBtn on" id="roleP" onclick="pickRole('passenger')"><b data-i18n="passenger"></b><small data-i18n="passengerD"></small></button><button type="button" class="roleBtn" id="roleD" onclick="pickRole('driver')"><b data-i18n="driver"></b><small data-i18n="driverD"></small></button></div></label></div>
 <label><span data-i18n="email"></span><input name="email" type="email" placeholder="name@example.com" autocomplete="email" required></label>
 <label><span data-i18n="password"></span><input name="password" id="aPass" type="password" data-i18n-ph="pwPh" autocomplete="current-password" required></label><div id="pwBar"><div id="pwFill"></div></div>
 <label class="check" id="termsRow"><input type="checkbox" id="aTerms"><span data-i18n="terms"></span></label>
@@ -57,11 +58,11 @@
 <label><span data-i18n="vname"></span><input name="vname" data-i18n-ph="vnamePh" required></label>
 <label><span data-i18n="vnumber"></span><input name="vnumber" data-i18n-ph="vnumberPh" required></label>
 <label><span data-i18n="note"></span><input name="note" data-i18n-ph="notePh"></label>
-<label class="file wide"><span data-i18n="vphoto"></span><input type="file" accept="image/*" id="vphoto"><img id="photoPrev" class="prev hidden"></label>
+<label class="check"><input type="checkbox" id="womenOnly"><span>Women-only ride (sirf women passengers book kar paayein)</span></label><label><span>Roz ki ride? Repeat karo</span><select id="repeatDays"><option value="0">Sirf ye din</option><option value="6">Agle 7 din roz</option><option value="13">Agle 14 din roz</option></select></label><label class="file wide"><span data-i18n="vphoto"></span><input type="file" accept="image/*" id="vphoto"><img id="photoPrev" class="prev hidden"></label>
 <p class="err wide" id="offerErr"></p><button class="btn primary wide big" data-i18n="publish"></button></form></div>
-<h3 class="mt" data-i18n="myRides"></h3><div id="driverRides" class="grid"></div></main></div>
+<h3 class="mt">Concession requests</h3><div id="driverOffers" class="grid"></div><h3 class="mt" data-i18n="myRides"></h3><div id="driverRides" class="grid"></div></main></div>
 
-<div id="page-bookings" class="page hidden"><main class="wrap"><h2 data-i18n="myBookings"></h2><div id="bookings" class="grid"></div></main></div>
+<div id="page-bookings" class="page hidden"><main class="wrap"><h2 data-i18n="myBookings"></h2><div id="bookings" class="grid"></div><h3 class="mt">Mere concession offers</h3><div id="myOffers" class="grid"></div></main></div>
 
 <div id="page-success" class="page hidden"><main class="wrap"><div class="card success"><div class="checkIcon">✓</div><h2 data-i18n="successT"></h2><div id="successInfo"></div><button class="btn primary" onclick="showPage('bookings');loadMine()" data-i18n="viewBookings"></button> <button class="btn ghost" onclick="showPage('home')" data-i18n="home"></button></div></main></div>
 
@@ -90,5 +91,5 @@
 <button class="btn primary wide" onclick="submitReport()" data-i18n="reportSubmit"></button></div></div>
 <div id="chatBox" class="chat hidden"><div class="chatHead"><b id="chatTitle"></b><button class="btn ghost sm" onclick="closeChat()">✕</button></div><div id="chatMsgs"></div><form id="chatForm"><input id="chatInput" placeholder="Message…"><button class="btn primary sm">Send</button></form></div>
 <div id="toast"></div>
-<footer><div class="wrap foot"><div><b>RideBack</b><div class="footTag">Travel Together, Save Together</div><p class="muted" data-i18n="footer"></p></div><div class="muted"><span data-i18n="support"></span><br><span data-i18n="rights"></span></div></div></footer>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="/socket.io/socket.io.js"></script><script src="i18n.js?v=2"></script><script src="app.js"></script></body></html>
+<footer><div class="wrap foot"><div><b>RideBack</b><p class="muted" data-i18n="footer"></p></div><div class="muted"><span data-i18n="support"></span><br><span data-i18n="rights"></span></div></div></footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="/socket.io/socket.io.js"></script><script src="i18n.js"></script><script src="app.js"></script></body></html>
