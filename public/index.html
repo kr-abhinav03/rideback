@@ -122,14 +122,20 @@ header .btn{font-size:11px;padding:6px 7px}
 }
 
 @media(max-width:640px){
-header .headRow{display:grid;grid-template-columns:auto 1fr auto auto;grid-template-areas:"logo . bell theme" "lang lang nav nav";align-items:center;column-gap:8px;row-gap:8px;padding:10px 12px}
-header .logo{grid-area:logo}
+header .headRow{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"logo . bell theme" "lang nav nav nav";align-items:center;column-gap:8px;row-gap:8px;padding:10px 12px}
+header .logo{grid-area:logo;min-width:0;gap:7px}
+header .logo img{height:32px}
+header .wordmark{font-size:20px;white-space:nowrap}
+header .wordmark small{display:none}
 header .headRight{display:contents}
 #pushBtn{display:flex!important;grid-area:bell;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--card);font-size:17px}
 #themeBtn{display:flex!important;grid-area:theme;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--card);font-size:17px}
-#langSel{grid-area:lang;justify-self:start;max-width:118px;font-size:13px;padding:7px 10px;border-radius:999px}
-header nav{grid-area:nav;justify-self:end;display:flex;gap:7px;overflow:visible}
-header nav .btn{font-size:13px;padding:8px 13px;border-radius:999px;min-height:38px}
+#langSel{grid-area:lang;justify-self:start;max-width:104px;font-size:13px;padding:7px 10px;border-radius:999px;min-height:38px}
+header nav{grid-area:nav;justify-self:stretch;display:flex;align-items:center;gap:7px;overflow-x:auto;overflow-y:hidden;min-width:0;padding:1px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+header nav::-webkit-scrollbar{display:none}
+header nav>*{flex:0 0 auto}
+header nav .muted{white-space:nowrap;font-size:12.5px;font-weight:600}
+header nav .btn{font-size:13px;padding:8px 13px;border-radius:999px;min-height:38px;white-space:nowrap}
 }
 
 body{font-family:'Inter','Noto Sans Devanagari',system-ui,sans-serif}
