@@ -21,8 +21,47 @@
 @keyframes rbChipFloat{to{transform:translateY(-13px)}}
 @media(max-width:760px){.rbChip{display:none}.rbRoutePin{height:36px}}
 @media(prefers-reduced-motion:reduce){.rbBg *{animation:none!important}}
+
+body{position:relative}
+.rbPageBg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.rbPageBg .rbBlob{opacity:.28}
+.rbPageBg .p1{width:520px;height:520px;left:-220px;top:8%;background:#b7d94a;animation:rbFloat 16s ease-in-out infinite alternate}
+.rbPageBg .p2{width:560px;height:560px;right:-260px;top:42%;background:#7fc8a9;animation:rbFloat 19s ease-in-out infinite alternate-reverse}
+.rbPageBg .p3{width:420px;height:420px;left:30%;bottom:-240px;background:#ffe9a8;opacity:.22;animation:rbFloat 22s ease-in-out infinite alternate}
+main .card,main .how>div,.ride{transition:transform .35s ease,box-shadow .35s ease}
+main .card:hover,main .how>div:hover,.ride:hover{transform:translateY(-5px);box-shadow:0 18px 38px rgba(10,70,48,.14)}
+.step{animation:rbStepPulse 3.2s ease-in-out infinite}
+.how>div:nth-child(2) .step{animation-delay:1.05s}.how>div:nth-child(3) .step{animation-delay:2.1s}
+@keyframes rbStepPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14);box-shadow:0 0 0 9px rgba(183,217,74,.22)}}
+.btn.primary,#searchForm button{position:relative;overflow:hidden}
+.btn.primary:after,#searchForm button:after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:rbShine 3.8s ease-in-out infinite}
+@keyframes rbShine{0%,55%{left:-80%}85%,100%{left:130%}}
+.rbReveal{opacity:0;transform:translateY(34px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+.rbReveal.rbIn{opacity:1;transform:none}
+.rbReveal.rbD1{transition-delay:.12s}.rbReveal.rbD2{transition-delay:.24s}
+footer{position:relative;overflow:hidden}
+footer:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#0e5c3f,#b7d94a,#0e5c3f);background-size:200% 100%;animation:rbFootLine 5s linear infinite}
+@keyframes rbFootLine{to{background-position:200% 0}}
+@media(prefers-reduced-motion:reduce){.rbPageBg *,.step,.btn.primary:after,#searchForm button:after,footer:before{animation:none!important}.rbReveal{opacity:1;transform:none;transition:none}}
+
+.rbJourney{position:fixed;right:22px;top:110px;bottom:70px;width:54px;z-index:40;pointer-events:none}
+.rbJourney .track{position:absolute;left:50%;top:0;bottom:0;width:0;border-left:3px dotted rgba(14,92,63,.4)}
+.rbJourney .fill{position:absolute;left:50%;top:0;width:0;border-left:3px solid #5a8f1e;height:0}
+.rbJourney img{position:absolute;left:50%;top:0;height:42px;transform:translate(-50%,-50%);filter:drop-shadow(0 6px 12px rgba(10,70,48,.35));transition:top .15s linear}
+.rbJourney .city{position:absolute;right:34px;transform:translateY(-50%);background:rgba(255,255,255,.85);backdrop-filter:blur(6px);border:1px solid rgba(14,92,63,.18);color:#0a4630;font-size:11px;font-weight:800;letter-spacing:.4px;padding:4px 9px;border-radius:999px;opacity:.45;transition:all .4s ease;white-space:nowrap}
+[data-theme="dark"] .rbJourney .city{background:rgba(18,32,25,.85);color:#cfe8d8}
+.rbJourney .city.on{opacity:1;background:#0e5c3f;color:#fff;transform:translateY(-50%) scale(1.08)}
+@media(max-width:900px){.rbJourney{display:none}}
+main h2{position:relative;display:inline-block}
+main h2:after{content:"";position:absolute;left:0;bottom:-6px;height:4px;width:100%;border-radius:4px;background:linear-gradient(90deg,#0e5c3f,#b7d94a);transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.2,.7,.2,1) .15s}
+.rbIn h2:after,h2.rbIn:after{transform:scaleX(1)}
+.rbRoadFoot{position:relative;height:44px;margin-top:26px;background:#22352b;border-radius:14px;overflow:hidden}
+.rbRoadFoot .rbDash{position:absolute;left:0;right:0;top:20px;height:4px;background:repeating-linear-gradient(90deg,#fff 0 30px,transparent 30px 56px);animation:rbDash .5s linear infinite}
+.rbRoadFoot .miniCar{position:absolute;bottom:8px;left:-90px;font-size:30px;animation:rbMiniDrive 7s linear infinite}
+@keyframes rbMiniDrive{to{left:calc(100% + 30px)}}
+@media(prefers-reduced-motion:reduce){.rbRoadFoot .rbDash,.rbRoadFoot .miniCar{animation:none!important}}
 </style></head>
-<body>
+<body><div class="rbJourney" aria-hidden="true"><div class="track"></div><div class="fill" id="rbFill"></div><span class="city" style="top:4%">Mathura</span><span class="city" style="top:38%">Agra</span><span class="city" style="top:70%">Noida</span><span class="city" style="top:97%">Delhi</span><img id="rbJourneyPin" src="logo.png" alt=""></div><div class="rbPageBg" aria-hidden="true"><div class="rbBlob p1"></div><div class="rbBlob p2"></div><div class="rbBlob p3"></div></div>
 <header><div class="wrap headRow"><div class="logo" onclick="showPage('home')"><img src="logo.png" alt="RideBack logo"><span class="wordmark">Ride<span class="back">Back</span><small>Travel Together · Save Together</small></span></div>
 <div class="headRight"><button id="pushBtn" class="btn ghost" onclick="enablePush()" title="Notifications">🔔</button><button id="themeBtn" class="btn ghost" onclick="toggleTheme()" title="Theme">🌙</button><select id="langSel" onchange="setLang(this.value)" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="hinglish">Hinglish</option></select><nav id="nav"></nav></div></div></header>
 
@@ -112,5 +151,5 @@
 <button class="btn primary wide" onclick="submitReport()" data-i18n="reportSubmit"></button></div></div>
 <div id="chatBox" class="chat hidden"><div class="chatHead"><b id="chatTitle"></b><button class="btn ghost sm" onclick="closeChat()">✕</button></div><div id="chatMsgs"></div><form id="chatForm"><input id="chatInput" placeholder="Message…"><button class="btn primary sm">Send</button></form></div>
 <div id="toast"></div>
-<footer><div class="wrap foot"><div><div class="logo" onclick="showPage('home')"><img src="logo.png" alt="RideBack logo" style="height:34px"><span class="wordmark" style="font-size:20px">Ride<span class="back">Back</span></span></div><p class="muted" data-i18n="footer"></p></div><div class="muted"><span data-i18n="support"></span><br><span data-i18n="rights"></span></div></div></footer>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="/socket.io/socket.io.js"></script><script src="i18n.js"></script><script src="app.js"></script></body></html>
+<footer><div class="wrap foot"><div><div class="logo" onclick="showPage('home')"><img src="logo.png" alt="RideBack logo" style="height:34px"><span class="wordmark" style="font-size:20px">Ride<span class="back">Back</span></span></div><p class="muted" data-i18n="footer"></p></div><div class="muted"><span data-i18n="support"></span><br><span data-i18n="rights"></span></div></div><div class="wrap"><div class="rbRoadFoot"><div class="rbDash"></div><span class="miniCar">🚗</span></div></div></footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="/socket.io/socket.io.js"></script><script src="i18n.js"></script><script src="app.js"></script><script>(function(){var els=document.querySelectorAll('main section,main .how>div,footer .wrap>div');els.forEach(function(el,i){el.classList.add('rbReveal');if(i%3===1)el.classList.add('rbD1');if(i%3===2)el.classList.add('rbD2')});if(!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('rbIn')});return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('rbIn');io.unobserve(e.target)}})},{threshold:.12});els.forEach(function(el){io.observe(el)})})();</script><script>(function(){var pin=document.getElementById('rbJourneyPin'),fill=document.getElementById('rbFill'),cities=document.querySelectorAll('.rbJourney .city');function upd(){var h=document.documentElement,max=h.scrollHeight-innerHeight,p=max>0?Math.min(1,scrollY/max):0;pin.style.top=(p*100)+'%';fill.style.height=(p*100)+'%';cities.forEach(function(c,i){c.classList.toggle('on',p>=[0,.34,.66,.94][i])})}addEventListener('scroll',upd,{passive:true});upd()})();</script></body></html>
